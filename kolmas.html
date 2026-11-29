@@ -5,6 +5,8 @@
         <meta charset="UTF-8">
         <title>Mida teha?</title>
         <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="kolmas.css">
+        <script src="kolmas.js" defer></script>
     </head>
 
     <body>
@@ -30,9 +32,22 @@
             2. Kas see on tehtav kahe minutiga? Kui ja, siis tehke seda kohe. Kui ei, siis liigutage see järgmiste 
             tegevuste või ootel (kui ootate millegi või kellegi järgi) nimekirja. </p>
         </div>
+        <div class="box">
+            <p class="maintext">Siia saad kirjutada oma mõtteid
+            <br>
+            <textarea type="text" id="text_k" class="textbox_staatiline" placeholder="Sisesta tegevus"></textarea>
+            <br>
+            <button class="lisa" onclick="add('in')" >Lisa 'in' listi</button>
+            <br>
+            Nimekirju saad näha ja muuta<a href="gtd.html">siit</a>või vajutades üleval ribal olevale lingile 'GTD'.
+            <br>
+            Listide lehel muutuste nägemiseks palun värskenda lehte.
+            </p>
+            
+        </div>
         <img src="https://hamberg.no/gtd/images/workflow.svg" alt="GTD Workflow">
         <div class="box">
-            <p>2026</p>
+            <p>Mater - 2026</p>
         </div>
 
     </body>

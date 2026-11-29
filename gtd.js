@@ -1,18 +1,28 @@
+/* >>>KASUTATUD ALLIKAID<<<
+https://www.w3schools.com/js/js_comparisons.asp
+https://www.w3schools.com/js/js_arrays.asp
+https://www.w3schools.com/js/js_object_intro.asp
+https://stackoverflow.com/questions/9329446/loop-for-each-over-an-array-in-javascript
+https://www.w3schools.com/jsref/prop_win_localstorage.asp
+
+kindlasti võis mõne pisema asja jaoks veel midagi olla, suurem osa tuli siiski w3schools veebilehelt
+
+*/
 const maintext = document.getElementById("text_main");
 
-const button_in = document.getElementById("addto_in");
+//const button_in = document.getElementById("addto_in");
 
-const list_in = document.getElementById("list_in");
+//const list_in = document.getElementById("list_in");
 
 //localStorage.clear();
-const listData = {
+const listTemplate = {
     in: [],
     next: [],
     waiting: [],
     project: []
 }
 
-let tegevused = JSON.parse(localStorage.getItem("GTD_listid")) || listData;
+let tegevused = JSON.parse(localStorage.getItem("GTD_listid")) || listTemplate;
 let valitudTekst = null;
 
 function salvesta() {
@@ -21,7 +31,8 @@ function salvesta() {
 
 //maintext.addEventListener("textbox_main"
 
-
+/*
+legacy kood
 function add_to_list(listname, sta) {
     const li = document.createElement("li");
     const list = document.getElementById(listname);
@@ -31,6 +42,7 @@ function add_to_list(listname, sta) {
         list.appendChild(li);
     }
 }
+*/
 
 function loadList(listname) {
     const list = document.getElementById("list_" + listname);
@@ -71,7 +83,7 @@ function buttons() {
 function select(nimi, indeks) {
     const mem = valitudTekst;
 
-    if (mem !== null && mem.nimi === nimi && mem.index === indeks) {
+    if (mem !== null && mem.nimi === nimi && mem.indeks === indeks) {
         valitudTekst = null;
     }
     else {
@@ -83,7 +95,7 @@ function select(nimi, indeks) {
         loadList(mem.nimi);
     }
     buttons();
-    //console.log(nimi, indeks, valitudTekst)
+    console.log(nimi, indeks, valitudTekst, mem)
 }
 
 function add(s) {
@@ -132,7 +144,7 @@ function del() {
 //mingi hoiatus lisada
 function clearall() {
     localStorage.clear();
-    reloadall()
+    location.reload()
 }
 
 maintext.addEventListener("input", buttons);
