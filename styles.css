@@ -25,6 +25,9 @@ a {
     color: #999;
     margin: 10px;
 }
+img {
+    margin: 10px;
+}
 .maintext {
     color: aliceblue;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
