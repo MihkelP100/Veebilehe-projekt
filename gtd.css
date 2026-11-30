@@ -1,4 +1,4 @@
-h3  {
+h3 {
     align-self: center;
     margin: 5px;
     color:aliceblue;
@@ -113,7 +113,7 @@ li.selected  {
 
     background-color: #353535;
     color: aliceblue;
-    font-style: bold;
+    font-weight: bold;
 
     margin: 4px;
     width: 24px;
