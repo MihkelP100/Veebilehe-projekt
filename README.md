@@ -7,7 +7,8 @@ Veebilehel on nimekirjad, mis aitavad organiseerida tegevusi: in nimekiri, kuhu 
 
 Veebilehe eesmärgiks on pakkuda võimalust kirjutada kõik oma tegevused ühte kohta võimalikult lihtsalt. 
 
-Tiim Mater liikmeteks on Mihkel Põldvere, Meribel Soom ja Anna Brita Allas. (Viimane tiimiliige ei osalenud töös)
+Tiim Mater liikmeteks on Mihkel Põldvere, Meribel Soom ja Anna Brita Allas. (Viimane tiimiliige ei osalenud töös) 
 
+Töö oli jaotatud võrdselt. Meribel tegeles rohkem sisulise poolega, Mihkel rohkem tehnilise. Suhtlus tiimiliikmete vahel toimus iganädalaselt ning probleeme sellega ei esinenud. 
 
-Töö oli jaotatud võrdselt. Meribel tegeles rohkem sisulise poolega, Mihkel rohkem tehnilise.
+Ainukeseks probleemiks kujunes viimase tiimiliikme puudumine, kuid ka see ei mõjutanud projekti valmimist.
