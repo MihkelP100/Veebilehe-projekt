@@ -10,4 +10,4 @@ Veebilehe eesmärgiks on pakkuda võimalust kirjutada kõik oma tegevused ühte 
 Tiim Mater liikmeteks on Mihkel Põldvere, Meribel Soom ja Anna Brita Allas. (Viimane tiimiliige ei osalenud töös)
 
 
-Töö oli jaotatud . Üks tegeles rohkem sisulise poolega, teine tehnilise.
+Töö oli jaotatud võrdselt. Meribel tegeles rohkem sisulise poolega, Mihkel rohkem tehnilise.
