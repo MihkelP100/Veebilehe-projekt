@@ -41,7 +41,7 @@ function loadList(listname) {
         if (valitudTekst !== null && valitudTekst.nimi === listname && valitudTekst.indeks === indeks) {
             listitem.classList.add("selected");
         }
-        console.log(valitudTekst);
+        //console.log(valitudTekst);
 
 
         listitem.addEventListener("click", () => select(listname, indeks));
@@ -86,7 +86,7 @@ function select(nimi, indeks) {
         loadList(mem.nimi);
     }
     buttons();
-    console.log(nimi, indeks, valitudTekst, mem)
+    //console.log(nimi, indeks, valitudTekst, mem)
 }
 //lisa element
 function add(s) {
