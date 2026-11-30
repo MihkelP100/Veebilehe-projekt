@@ -10,52 +10,39 @@ kindlasti võis mõne pisema asja jaoks veel midagi olla, suurem osa tuli siiski
 */
 const maintext = document.getElementById("text_main");
 
-//const button_in = document.getElementById("addto_in");
-
-//const list_in = document.getElementById("list_in");
-
 //localStorage.clear();
+
+//šabloon
 const listTemplate = {
     in: [],
     next: [],
     waiting: [],
     project: []
 }
-
+//Lae salvestatud info või kasuta šablooni kui midagi ei ole salvestatud
 let tegevused = JSON.parse(localStorage.getItem("GTD_listid")) || listTemplate;
 let valitudTekst = null;
 
+//salvesta funktsioon
 function salvesta() {
     localStorage.setItem("GTD_listid", JSON.stringify(tegevused))
 }
-
-//maintext.addEventListener("textbox_main"
-
-/*
-legacy kood
-function add_to_list(listname, sta) {
-    const li = document.createElement("li");
-    const list = document.getElementById(listname);
-    if (maintext.value != "") {
-        li.textContent = maintext.value;
-
-        list.appendChild(li);
-    }
-}
-*/
 
 function loadList(listname) {
     const list = document.getElementById("list_" + listname);
     list.innerHTML = "";
 
+    //iga listi jaoks vaata üle salvestatud elemendid ning pane need listidesse
     tegevused[listname].forEach((tekst, indeks) => {
         const listitem = document.createElement("li")
         listitem.textContent = tekst;
 
+        //kui element on valitud/märgistatud, anna talle vastav CSS stiil
         if (valitudTekst !== null && valitudTekst.nimi === listname && valitudTekst.indeks === indeks) {
             listitem.classList.add("selected");
         }
         console.log(valitudTekst);
+
 
         listitem.addEventListener("click", () => select(listname, indeks));
         list.appendChild(listitem);
@@ -63,26 +50,30 @@ function loadList(listname) {
 
     
 }
+
 function reloadall() {
     Object.keys(tegevused).forEach(loadList);
 }
-
+// sea nupud nähtavaks või mittenähtavaks vastavalt vajadusele
 function buttons() {
     //väär kui textbox on tühi
     const aaa = maintext.value !== "";
     const nähtav = valitudTekst !== null;
-    document.getElementById("edit").hidden = !nähtav;
+    //document.getElementById("edit").hidden = !nähtav;
     document.getElementById("remove").hidden = !nähtav;
+
 
     Object.keys(tegevused).forEach(nimi => {
         const nupp = document.getElementById(nimi + "_add");
+        //peidetud, kui textarea on tühi või kui ühtki elementi ei ole valitud/märgistatud
         nupp.hidden = !(aaa || (valitudTekst !== null && valitudTekst.nimi !== nimi))
     });
 }
-
+//elemendi märgistamine
 function select(nimi, indeks) {
     const mem = valitudTekst;
 
+    //kui element on juba märgistatud siis võta märgistus ära
     if (mem !== null && mem.nimi === nimi && mem.indeks === indeks) {
         valitudTekst = null;
     }
@@ -97,10 +88,11 @@ function select(nimi, indeks) {
     buttons();
     console.log(nimi, indeks, valitudTekst, mem)
 }
-
+//lisa element
 function add(s) {
     const tekst = maintext.value;
 
+    //kontrolli kas textareasse on midagi kirjutatud, kui mitte siis liiguta märgistatud element vastavasse listi
     if (tekst !== "") {
         tegevused[s].push(tekst);
         salvesta();
@@ -122,14 +114,15 @@ function add(s) {
         buttons();
     }
 }
+//muuda elementi (kasutamata)
 function edit() {
     if (!valitudTekst) {
         return;
     }
-    // mingi lahendus vaja mõelda
 
     salvesta();
 }
+//kustuta element
 function del() {
     if (!valitudTekst) {
         return;
@@ -141,10 +134,10 @@ function del() {
     reloadall();
     buttons();
 }
-//mingi hoiatus lisada
+//kasutamata
 function clearall() {
     localStorage.clear();
-    location.reload()
+    location.reload();
 }
 
 maintext.addEventListener("input", buttons);

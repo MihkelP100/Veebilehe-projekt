@@ -25,6 +25,12 @@ a {
     color: #999;
     margin: 10px;
 }
+img {
+    width: 100%;
+    height: 100%;
+    margin-left: 40px;
+    margin-right: 40px;
+}
 .maintext {
     color: aliceblue;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
@@ -75,7 +81,4 @@ a {
     justify-self: center;
     padding-left: 10px;
     padding-top: 20px;
-}
-.button {
-
 }
