@@ -32,7 +32,7 @@ function loadList(listname) {
     const list = document.getElementById("list_" + listname);
     list.innerHTML = "";
 
-    //iga listi jaoks vaata üle salvestatud elemendid ning pane need listidesse
+    //vaata üle listi salvestatud elemendid ning pane need htmlis uuesti sinna tagasi
     tegevused[listname].forEach((tekst, indeks) => {
         const listitem = document.createElement("li")
         listitem.textContent = tekst;
@@ -62,14 +62,14 @@ function buttons() {
     //document.getElementById("edit").hidden = !nähtav;
     document.getElementById("remove").hidden = !nähtav;
 
-
+    // iga listi add nupp on nähtav, kui textareasse on midagi kirjutatud või kui mõni listi element on valitud, siis iga ülejäänud listide add nupp on nähtav
     Object.keys(tegevused).forEach(nimi => {
         const nupp = document.getElementById(nimi + "_add");
         //peidetud, kui textarea on tühi või kui ühtki elementi ei ole valitud/märgistatud
         nupp.hidden = !(aaa || (valitudTekst !== null && valitudTekst.nimi !== nimi))
     });
 }
-//elemendi märgistamine
+//elemendi märgistamine, kutsutakse, kui listi elemendil vajutada, võtab muutujateks vastava listi nime, ningi listis oleva elemendi indeksi
 function select(nimi, indeks) {
     const mem = valitudTekst;
 
@@ -81,6 +81,7 @@ function select(nimi, indeks) {
         valitudTekst = { nimi, indeks};
     }
 
+    //lae list uuesti, vajalik selleks, et listi elemendile saaks vastav stiil peale sellele vajutamist
     loadList(nimi);
     if (mem !== null && mem.nimi !== nimi) {
         loadList(mem.nimi);
@@ -114,7 +115,7 @@ function add(s) {
         buttons();
     }
 }
-//muuda elementi (kasutamata)
+//muuda elementi (kasutamata funktsioon)
 function edit() {
     if (!valitudTekst) {
         return;
@@ -134,7 +135,7 @@ function del() {
     reloadall();
     buttons();
 }
-//kasutamata
+//kasutamata funktsioon
 function clearall() {
     localStorage.clear();
     location.reload();
